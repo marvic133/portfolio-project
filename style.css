@@ -72,6 +72,7 @@ body:not(.is-mobile) .navbar:hover a{
     text-align: center;
     margin-top: 217px;
     font-family: arial;
+    animation: fadeUp .8s ease both;
 }
 .header h1 {
     font-size: 4.69rem;
@@ -94,46 +95,138 @@ body:not(.is-mobile) .navbar:hover a{
 
 section {
     font-family: arial;
+    max-width: 800px;
+    margin-inline: auto;
+    padding-inline: 20px;
 }
 
+section div[id] {
+    scroll-margin-top: 130px;
+    margin-top: 200px;
+}
+
+#about {
+    margin-top: 40px;
+}
+
+#cont {
+    margin-bottom: 120px;
+}
+
+section div > br,
+section ul > br {
+    display: none;
+}
 
 section h1 {
     text-align: center;
     background-color: rgba(129, 129, 129, 0.224);
-    padding: 35px;
-    width: 17.8%;
+    padding: 25px 40px;
+    width: fit-content;
     border-radius: 25px;
     color: white;
-    margin-left: 150px;
-    font-size: 35px;    text-shadow: 2px 3px 5px #f0f0537b, -2px -3px 5px #f0f05386;
+    margin: 0 0 25px 0;
+    font-size: 35px;
+    text-shadow: 2px 3px 5px #f0f0537b, -2px -3px 5px #f0f05386;
 }
 
-section p, ul{
+section p, section ul {
     color: white;
-    font-size: 2rem;
+    font-size: 1.5rem;
     text-align: left;
-    width: 50%;
-    margin-left: 380px;
-    margin-bottom: 600px;
+    margin: 0;
+    padding: 25px 30px;
+    background-color: rgba(43, 43, 41, 0.3);
+    border: 1px solid #fbfbf830;
+    border-radius: 25px;
 }
 
-#cont h1{
-    margin-top: -400px;
-    margin-left: 38.5%;
-    margin-bottom: 50px;
+section ul {
+    padding-left: 55px;
 }
 
-.logos img{
-    width: 5%;
+section li {
+    margin-bottom: 15px;
+    transition: .3s ease;
+}
+
+section li:last-child {
+    margin-bottom: 0;
+}
+
+body:not(.is-mobile) section li:hover {
+    transform: translateX(6px);
+}
+
+#cont h1 {
+    margin: 0 auto 50px auto;
+}
+
+.logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
     margin-top: 50px;
-    margin-bottom: 200px;
-}
-.facebook {
-     margin-left: 525px;
 }
 
-.mail {
-    margin-inline: 100px;
+.logos img {
+    width: 50px;
+    height: 50px;
+    transition: .3s ease;
+}
+
+body:not(.is-mobile) .logos img:hover {
+    transform: scale(1.15);
+}
+
+/* Subtle animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: none;
+}
+
+section p.reveal, section ul.reveal, .logos.reveal {
+    transition-delay: .15s;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes menuIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header {
+        animation: none;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 
 
@@ -157,6 +250,7 @@ section p, ul{
         position: fixed;
         top: 1%;
         z-index: 1001;
+        transition: .3s ease;
     }
 
     .navbar {
@@ -173,6 +267,7 @@ section p, ul{
 
     .navbar.active {
         display: flex;
+        animation: menuIn .3s ease;
     }
 
     .navbar a {
@@ -206,37 +301,42 @@ section p, ul{
         margin-bottom: -10px;
     }
 
-    section h1{
+    section {
+        padding-inline: 15px;
+    }
+
+    section div[id] {
+        margin-top: 120px;
+    }
+
+    #about {
+        margin-top: 40px;
+    }
+
+    #cont {
+        margin-bottom: 80px;
+    }
+
+    section h1 {
         font-size: 25px;
-        width: 75%;
-        margin-left: 10px;
+        padding: 20px 30px;
+        margin-left: 0;
     }
 
-    section p, ul, li{
-        font-size: 1.5rem;
-        width: 85%;
-        margin-left: 23px;
+    section p, section ul {
+        font-size: 1.2rem;
+        padding: 20px;
     }
 
-    #cont h1{
-        margin-top: -400px;
-        margin-left: 10px;
-        margin-bottom: 50px;
+    section ul {
+        padding-left: 40px;
     }
 
-    .logos img{
-        width: 5%;
-        margin-top: 50px;
-        margin-bottom: 200px;
-        height: 50px;
-        width: 50px;
-    }
-    .facebook {
-         margin-left: 50px;
+    #cont h1 {
+        margin: 0 auto 50px auto;
     }
 
-    .mail {
-        margin-inline: 50px;
+    .logos {
+        gap: 40px;
     }
 }
-
