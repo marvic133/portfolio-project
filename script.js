@@ -30,3 +30,25 @@ checkScreenSize();
 
 window.addEventListener('resize', checkScreenSize);
 
+//For subtle fade in when scrolling
+document.addEventListener('DOMContentLoaded', () => {
+    const items = document.querySelectorAll('section h1, section p, section ul, .logos');
+
+    items.forEach((item) => item.classList.add('reveal'));
+
+    if (!('IntersectionObserver' in window)) {
+        items.forEach((item) => item.classList.add('show'));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    items.forEach((item) => observer.observe(item));
+});
